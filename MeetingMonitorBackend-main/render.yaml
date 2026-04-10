@@ -1,0 +1,43 @@
+{
+  "builds": [
+    {
+      "src": "package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "dist"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
+    }
+  ],
+  "services": [
+    {
+      "type": "web",
+      "name": "speech-meet-backend",
+      "env": "python",
+      "region": "oregon",
+      "plan": "free",
+      "buildCommand": "pip install --upgrade pip && pip install -r requirements.txt",
+      "startCommand": "uvicorn main:app --host 0.0.0.0 --port $PORT --workers 1",
+      "envVars": [
+        {
+          "key": "ASSEMBLYAI_API_KEY",
+          "sync": false
+        },
+        {
+          "key": "NVIDIA_API_KEY",
+          "sync": false
+        },
+        {
+          "key": "PYTHON_VERSION",
+          "value": "3.11.6"
+        }
+      ],
+      "healthCheckPath": "/health"
+    }
+  ]
+}
